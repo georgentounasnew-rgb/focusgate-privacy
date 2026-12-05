@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FocusGate — Privacy Policy</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --surface: #1a1d27;
+    --border: #2a2d3a;
+    --accent: #4f8ef7;
+    --accent2: #2ecc8a;
+    --text: #e8eaf0;
+    --text-muted: #8b90a0;
+    --text-heading: #ffffff;
+    --radius: 12px;
+    --max: 760px;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --border: #dde1ec;
+      --accent: #2563eb;
+      --accent2: #059669;
+      --text: #1e2130;
+      --text-muted: #6b7280;
+      --text-heading: #0f1117;
+    }
+  }
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    padding: 0 16px 64px;
+  }
+</style>
+
+<style>
+  header {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 48px 0 32px;
+    border-bottom: 1px solid var(--border);
+  }
+  .logo-row { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+  .logo-icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 50%, #0ea5e9 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; flex-shrink: 0;
+  }
+  .logo-name { font-size: 22px; font-weight: 700; color: var(--text-heading); letter-spacing: -0.3px; }
+  h1 { font-size: 28px; font-weight: 800; color: var(--text-heading); letter-spacing: -0.5px; line-height: 1.25; }
+  .meta { margin-top: 10px; font-size: 14px; color: var(--text-muted); }
+  .lang-toggle {
+    display: inline-flex; gap: 4px; margin-top: 20px;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 8px; padding: 4px;
+  }
+  .lang-btn {
+    padding: 6px 18px; border-radius: 6px; border: none; cursor: pointer;
+    font-size: 13px; font-weight: 600; transition: background 0.15s, color 0.15s;
+    background: transparent; color: var(--text-muted);
+  }
+  .lang-btn.active { background: var(--accent); color: #fff; }
+</style>
+<header>
+  <div class="logo-row">
+    <div class="logo-icon">🔒</div>
+    <span class="logo-name">FocusGate</span>
+  </div>
+  <h1 id="page-title">Privacy Policy</h1>
+  <p class="meta" id="page-meta">Last updated: December 2026 &nbsp;·&nbsp; Version 1.0</p>
+  <div class="lang-toggle">
+    <button class="lang-btn active" onclick="setLang('en')" id="btn-en">English</button>
+    <button class="lang-btn" onclick="setLang('el')" id="btn-el">Ελληνικά</button>
+  </div>
+</header>
+
+<style>
+  main { max-width: var(--max); margin: 0 auto; padding-top: 36px; }
+  .lang-content { display: none; }
+  .lang-content.visible { display: block; }
+
+  .toc {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 20px 24px; margin-bottom: 36px;
+  }
+  .toc-title { font-size: 12px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 10px; }
+  .toc ol { padding-left: 18px; }
+  .toc li { margin: 4px 0; }
+  .toc a { color: var(--accent); text-decoration: none; font-size: 14px; }
+  .toc a:hover { text-decoration: underline; }
+
+  .section { margin-bottom: 40px; }
+  .section-header {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 14px; padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-num {
+    width: 28px; height: 28px; border-radius: 7px;
+    background: var(--accent); color: #fff;
+    font-size: 13px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  h2 { font-size: 18px; font-weight: 700; color: var(--text-heading); }
+  p { margin-bottom: 12px; }
+  ul, ol { padding-left: 20px; margin-bottom: 12px; }
+  li { margin: 5px 0; }
+
+  .highlight-box {
+    background: var(--surface); border: 1px solid var(--border);
+    border-left: 3px solid var(--accent2);
+    border-radius: var(--radius); padding: 16px 20px; margin: 14px 0;
+  }
+  .highlight-box strong { color: var(--accent2); }
+
+  .permission-grid {
+    display: grid; gap: 10px; margin: 14px 0;
+  }
+  .permission-item {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 8px; padding: 14px 16px;
+    display: flex; gap: 12px; align-items: flex-start;
+  }
+  .perm-icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
+  .perm-name { font-weight: 600; color: var(--text-heading); font-size: 14px; }
+  .perm-desc { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+
+  .contact-box {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 20px 24px;
+    display: flex; gap: 14px; align-items: flex-start; margin-top: 14px;
+  }
+  .contact-icon { font-size: 24px; flex-shrink: 0; }
+  .contact-email { font-weight: 600; color: var(--accent); }
+
+  footer {
+    max-width: var(--max); margin: 48px auto 0;
+    padding-top: 20px; border-top: 1px solid var(--border);
+    font-size: 13px; color: var(--text-muted); text-align: center;
+  }
+</style>
+
+<main>
+
+<!-- ═══════════════ ENGLISH ═══════════════ -->
+<div class="lang-content visible" id="lang-en">
+
+  <div class="toc">
+    <div class="toc-title">Contents</div>
+    <ol>
+      <li><a href="#en-1">Overview</a></li>
+      <li><a href="#en-2">Data We Collect</a></li>
+      <li><a href="#en-3">Permissions Required</a></li>
+      <li><a href="#en-4">How We Use Data</a></li>
+      <li><a href="#en-5">Data Storage &amp; Security</a></li>
+      <li><a href="#en-6">Data Sharing</a></li>
+      <li><a href="#en-7">Your Rights</a></li>
+      <li><a href="#en-8">Children's Privacy</a></li>
+      <li><a href="#en-9">Changes to This Policy</a></li>
+      <li><a href="#en-10">Contact</a></li>
+    </ol>
+  </div>
+
+  <div class="section" id="en-1">
+    <div class="section-header"><div class="section-num">1</div><h2>Overview</h2></div>
+    <div class="highlight-box">
+      <strong>Core principle:</strong> FocusGate does not collect, transmit, or sell any personal data to third parties. All data remains exclusively on the user's device.
+    </div>
+    <p>FocusGate ("the Application") is a parental control application developed for Android. It enables parents and guardians to manage children's screen time by restricting access to specified applications and monitoring usage patterns.</p>
+    <p>This Privacy Policy describes the information the Application accesses, how it is used, and the protections in place to safeguard user data. By installing or using FocusGate, you agree to the practices described herein.</p>
+  </div>
+
+  <div class="section" id="en-2">
+    <div class="section-header"><div class="section-num">2</div><h2>Data We Collect</h2></div>
+    <p>FocusGate operates entirely on-device. The following categories of data are accessed locally:</p>
+    <ul>
+      <li><strong>App usage statistics</strong> — which applications are active on the device, used exclusively to enforce session limits and parental controls.</li>
+      <li><strong>Session duration data</strong> — elapsed time for each monitored application session, stored locally to calculate remaining allowed time.</li>
+      <li><strong>Application configuration</strong> — parental settings including PIN credentials (stored as a cryptographic hash, never in plain text), monitored application list, and time allowances.</li>
+    </ul>
+    <p><strong>We do not collect:</strong> names, email addresses, location data, device identifiers, browsing history, photographs, contacts, or any other personally identifiable information.</p>
+  </div>
+
+  <div class="section" id="en-3">
+    <div class="section-header"><div class="section-num">3</div><h2>Permissions Required</h2></div>
+    <p>FocusGate requests the following Android system permissions, each strictly necessary for core functionality:</p>
+    <div class="permission-grid">
+      <div class="permission-item">
+        <div class="perm-icon">📊</div>
+        <div>
+          <div class="perm-name">Usage Stats (PACKAGE_USAGE_STATS)</div>
+          <div class="perm-desc">Reads which application is currently in the foreground. Required to enforce app-blocking and session timing. No usage data is transmitted externally.</div>
+        </div>
+      </div>
+      <div class="permission-item">
+        <div class="perm-icon">🪟</div>
+        <div>
+          <div class="perm-name">Draw Over Other Apps (SYSTEM_ALERT_WINDOW)</div>
+          <div class="perm-desc">Displays the block screen overlay when a restricted application is detected. The overlay is dismissed immediately upon valid PIN entry.</div>
+        </div>
+      </div>
+      <div class="permission-item">
+        <div class="perm-icon">♿</div>
+        <div>
+          <div class="perm-name">Accessibility Service</div>
+          <div class="perm-desc">Provides reliable foreground application detection as a fallback mechanism when the primary UsageStats API returns delayed results on certain device manufacturers. No keystrokes, text content, or personal data are captured.</div>
+        </div>
+      </div>
+      <div class="permission-item">
+        <div class="perm-icon">🔧</div>
+        <div>
+          <div class="perm-name">Device Administrator</div>
+          <div class="perm-desc">Prevents unauthorised uninstallation of the application by the supervised child. This permission does not grant access to device data, remote wipe capability, or any administrative action beyond uninstall protection.</div>
+        </div>
+      </div>
+      <div class="permission-item">
+        <div class="perm-icon">🔔</div>
+        <div>
+          <div class="perm-name">Post Notifications</div>
+          <div class="perm-desc">Displays a persistent status notification while the monitoring service is active, as required by Android foreground service policy. Used also to alert parents of security events.</div>
+        </div>
+      </div>
+      <div class="permission-item">
+        <div class="perm-icon">🌐</div>
+        <div>
+          <div class="perm-name">Internet Access</div>
+          <div class="perm-desc">Used exclusively for time synchronisation with public NTP servers (pool.ntp.org) to detect clock manipulation attempts. No personal data is transmitted.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="en-4">
+    <div class="section-header"><div class="section-num">4</div><h2>How We Use Data</h2></div>
+    <p>All data accessed by FocusGate is used solely for the following purposes:</p>
+    <ul>
+      <li>Determining whether a monitored application is active and whether a session time limit has been reached.</li>
+      <li>Verifying PIN entries against the locally stored cryptographic hash.</li>
+      <li>Generating session history summaries for the parent's review within the application.</li>
+      <li>Detecting and responding to clock-tampering attempts by cross-referencing device time with NTP time.</li>
+      <li>Sending anonymised crash diagnostics to Firebase Crashlytics to improve application stability. No personal data or usage content is included in crash reports.</li>
+    </ul>
+  </div>
+
+  <div class="section" id="en-5">
+    <div class="section-header"><div class="section-num">5</div><h2>Data Storage &amp; Security</h2></div>
+    <p>FocusGate applies multiple layers of protection to all locally stored data:</p>
+    <ul>
+      <li><strong>PIN security:</strong> The parental PIN is never stored in plain text. It is hashed using Argon2id (memory-hard key derivation, 64 MB memory cost) with a unique random salt per device. This is the same algorithm used by security-critical password managers.</li>
+      <li><strong>Encrypted storage:</strong> All application preferences are stored using Android EncryptedSharedPreferences with AES-256-GCM encryption backed by the Android Keystore.</li>
+      <li><strong>No cloud synchronisation:</strong> FocusGate does not synchronise any user data to cloud services.</li>
+      <li><strong>Backup disabled:</strong> Android's auto-backup is explicitly disabled (<code>allowBackup="false"</code>), preventing configuration data from being stored in Google Drive backups.</li>
+      <li><strong>Code obfuscation:</strong> Release builds are processed with R8 full-mode obfuscation, making reverse-engineering of security logic substantially more difficult.</li>
+    </ul>
+  </div>
+
+  <div class="section" id="en-6">
+    <div class="section-header"><div class="section-num">6</div><h2>Data Sharing</h2></div>
+    <div class="highlight-box">
+      <strong>We do not sell, rent, or share personal data with any third party.</strong>
+    </div>
+    <p>The only third-party service integrated into FocusGate is <strong>Firebase Crashlytics</strong> (Google LLC), which receives anonymised, non-personal crash diagnostic reports when the application encounters an unexpected error. These reports contain technical information about the device state at the time of the crash (OS version, device model, stack trace) but contain no personal data, usage content, or identifiable information.</p>
+    <p>Firebase Crashlytics is governed by Google's Privacy Policy: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></p>
+  </div>
+
+  <div class="section" id="en-7">
+    <div class="section-header"><div class="section-num">7</div><h2>Your Rights</h2></div>
+    <p>As all data is stored exclusively on your device, you retain full control:</p>
+    <ul>
+      <li><strong>Access:</strong> All configuration data is accessible within the application settings.</li>
+      <li><strong>Deletion:</strong> Uninstalling FocusGate permanently removes all locally stored data.</li>
+      <li><strong>Portability:</strong> No data is held externally; there is nothing to export from our systems.</li>
+      <li><strong>Correction:</strong> Settings may be modified at any time through the application's administrator interface.</li>
+    </ul>
+  </div>
+
+  <div class="section" id="en-8">
+    <div class="section-header"><div class="section-num">8</div><h2>Children's Privacy</h2></div>
+    <p>FocusGate is a tool designed for use <em>by parents</em> to supervise children's device usage. The application does not knowingly collect personal information from children. The supervised child interacts only with the block screen overlay; no information entered or generated by the child is transmitted, stored in an identifiable form, or shared with any party.</p>
+    <p>The application complies with applicable children's privacy regulations, including COPPA (Children's Online Privacy Protection Act) and GDPR provisions applicable to minors.</p>
+  </div>
+
+  <div class="section" id="en-9">
+    <div class="section-header"><div class="section-num">9</div><h2>Changes to This Policy</h2></div>
+    <p>We may update this Privacy Policy to reflect changes in the application's functionality or applicable law. Material changes will be communicated via an in-app notification. The "Last updated" date at the top of this page will always reflect the most recent revision.</p>
+    <p>Continued use of FocusGate following notification of changes constitutes acceptance of the revised policy.</p>
+  </div>
+
+  <div class="section" id="en-10">
+    <div class="section-header"><div class="section-num">10</div><h2>Contact</h2></div>
+    <p>For any questions, concerns, or requests regarding this Privacy Policy or the data practices of FocusGate, please contact:</p>
+    <div class="contact-box">
+      <div class="contact-icon">✉️</div>
+      <div>
+        <div>FocusGate — Developer Support</div>
+        <a class="contact-email" href="mailto:george.ntounas.new@gmail.com">george.ntounas.new@gmail.com</a>
+      </div>
+    </div>
+    <p style="margin-top:14px;">We will respond to all inquiries within 30 days.</p>
+  </div>
+
+</div><!-- /lang-en -->
+
+<!-- ═══════════════ GREEK ═══════════════ -->
+<div class="lang-content" id="lang-el">
+
+  <div class="toc">
+    <div class="toc-title">Περιεχόμενα</div>
+    <ol>
+      <li><a href="#el-1">Επισκόπηση</a></li>
+      <li><a href="#el-2">Δεδομένα που συλλέγουμε</a></li>
+      <li><a href="#el-3">Απαιτούμενες άδειες</a></li>
+      <li><a href="#el-4">Χρήση δεδομένων</a></li>
+      <li><a href="#el-5">Αποθήκευση &amp; Ασφάλεια</a></li>
+      <li><a href="#el-6">Κοινοποίηση δεδομένων</a></li>
+      <li><a href="#el-7">Τα δικαιώματά σας</a></li>
+      <li><a href="#el-8">Προστασία ανηλίκων</a></li>
+      <li><a href="#el-9">Αλλαγές στην Πολιτική</a></li>
+      <li><a href="#el-10">Επικοινωνία</a></li>
+    </ol>
+  </div>
+
+  <div class="section" id="el-1">
+    <div class="section-header"><div class="section-num">1</div><h2>Επισκόπηση</h2></div>
+    <div class="highlight-box">
+      <strong>Βασική αρχή:</strong> Το FocusGate δεν συλλέγει, δεν μεταδίδει και δεν πωλεί δεδομένα προσωπικού χαρακτήρα σε τρίτους. Όλα τα δεδομένα παραμένουν αποκλειστικά στη συσκευή του χρήστη.
+    </div>
+    <p>Το FocusGate («η Εφαρμογή») είναι εφαρμογή γονικού ελέγχου για Android. Επιτρέπει σε γονείς και κηδεμόνες να διαχειρίζονται τον χρόνο οθόνης των παιδιών, περιορίζοντας την πρόσβαση σε συγκεκριμένες εφαρμογές και παρακολουθώντας μοτίβα χρήσης.</p>
+    <p>Η παρούσα Πολιτική Απορρήτου περιγράφει τις πληροφορίες στις οποίες έχει πρόσβαση η Εφαρμογή, τον τρόπο χρήσης τους και τις προστασίες που διασφαλίζουν τα δεδομένα των χρηστών.</p>
+  </div>
+
+  <div class="section" id="el-2">
+    <div class="section-header"><div class="section-num">2</div><h2>Δεδομένα που συλλέγουμε</h2></div>
+    <p>Το FocusGate λειτουργεί εξ ολοκλήρου εντός της συσκευής. Οι ακόλουθες κατηγορίες δεδομένων αξιοποιούνται τοπικά:</p>
+    <ul>
+      <li><strong>Στατιστικά χρήσης εφαρμογών</strong> — ποιες εφαρμογές είναι ενεργές στη συσκευή, χρησιμοποιούνται αποκλειστικά για την εφαρμογή των ορίων χρόνου και του γονικού ελέγχου.</li>
+      <li><strong>Δεδομένα διάρκειας συνεδρίας</strong> — ο παρελθών χρόνος κάθε συνεδρίας παρακολουθούμενης εφαρμογής, αποθηκεύεται τοπικά για τον υπολογισμό του υπολοίπου επιτρεπόμενου χρόνου.</li>
+      <li><strong>Διαμόρφωση εφαρμογής</strong> — ρυθμίσεις γονέα, συμπεριλαμβανομένων των διαπιστευτηρίων PIN (αποθηκευμένα ως κρυπτογραφικό hash, ποτέ σε μορφή απλού κειμένου), λίστα παρακολουθούμενων εφαρμογών και επιτρεπόμενα χρονικά όρια.</li>
+    </ul>
+    <p><strong>Δεν συλλέγουμε:</strong> ονόματα, διευθύνσεις email, δεδομένα τοποθεσίας, αναγνωριστικά συσκευής, ιστορικό περιήγησης, φωτογραφίες, επαφές ή οποιαδήποτε άλλη πληροφορία που επιτρέπει την ταυτοποίηση προσώπου.</p>
+  </div>
+
+  <div class="section" id="el-3">
+    <div class="section-header"><div class="section-num">3</div><h2>Απαιτούμενες άδειες</h2></div>
+    <p>Το FocusGate αιτείται τις ακόλουθες άδειες συστήματος Android, καθεμία από τις οποίες είναι απολύτως αναγκαία για τη βασική λειτουργία:</p>
+    <div class="permission-grid">
+      <div class="permission-item">
+        <div class="perm-icon">📊</div>
+        <div>
+          <div class="perm-name">Στατιστικά χρήσης (PACKAGE_USAGE_STATS)</div>
+          <div class="perm-desc">Αναγνώριση της εφαρμογής που βρίσκεται στο προσκήνιο. Απαιτείται για την εφαρμογή αποκλεισμού και τη μέτρηση χρόνου συνεδρίας. Κανένα δεδομένο χρήσης δεν μεταδίδεται εξωτερικά.</div>
+        </div>
+      </div>
+      <div class="permission-item">
+        <div class="perm-icon">🪟</div>
+        <div>
+          <div class="perm-name">Εμφάνιση πάνω από άλλες εφαρμογές (SYSTEM_ALERT_WINDOW)</div>
+          <div class="perm-desc">Εμφάνιση της οθόνης αποκλεισμού όταν εντοπιστεί περιορισμένη εφαρμογή. Η επικάλυψη αποσύρεται αμέσως μετά την έγκυρη εισαγωγή PIN.</div>
+        </div>
+      </div>
+      <div class="permission-item">
+        <div class="perm-icon">♿</div>
+        <div>
+          <div class="perm-name">Υπηρεσία προσβασιμότητας</div>
+          <div class="perm-desc">Παρέχει αξιόπιστη ανίχνευση εφαρμογής προσκηνίου ως εφεδρικός μηχανισμός. Δεν καταγράφονται πατήματα πλήκτρων, περιεχόμενο κειμένου ή προσωπικά δεδομένα.</div>
+        </div>
+      </div>
+      <div class="permission-item">
+        <div class="perm-icon">🔧</div>
+        <div>
+          <div class="perm-name">Διαχειριστής συσκευής</div>
+          <div class="perm-desc">Αποτρέπει τη μη εξουσιοδοτημένη απεγκατάσταση της εφαρμογής από το εποπτευόμενο παιδί. Δεν παρέχει πρόσβαση σε δεδομένα συσκευής, δυνατότητα απομακρυσμένης διαγραφής ή οποιαδήποτε διοικητική ενέργεια πέραν της προστασίας απεγκατάστασης.</div>
+        </div>
+      </div>
+      <div class="permission-item">
+        <div class="perm-icon">🔔</div>
+        <div>
+          <div class="perm-name">Αποστολή ειδοποιήσεων</div>
+          <div class="perm-desc">Εμφάνιση μόνιμης ειδοποίησης κατάστασης κατά τη λειτουργία της υπηρεσίας παρακολούθησης, σύμφωνα με την πολιτική υπηρεσιών προσκηνίου Android. Χρησιμοποιείται επίσης για ειδοποίηση γονέα σε συμβάντα ασφαλείας.</div>
+        </div>
+      </div>
+      <div class="permission-item">
+        <div class="perm-icon">🌐</div>
+        <div>
+          <div class="perm-name">Πρόσβαση στο διαδίκτυο</div>
+          <div class="perm-desc">Χρησιμοποιείται αποκλειστικά για συγχρονισμό ώρας με δημόσιους διακομιστές NTP (pool.ntp.org) για ανίχνευση απόπειρων χειραγώγησης ρολογιού. Δεν μεταδίδονται προσωπικά δεδομένα.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="el-4">
+    <div class="section-header"><div class="section-num">4</div><h2>Χρήση δεδομένων</h2></div>
+    <p>Όλα τα δεδομένα στα οποία έχει πρόσβαση το FocusGate χρησιμοποιούνται αποκλειστικά για τους ακόλουθους σκοπούς:</p>
+    <ul>
+      <li>Διαπίστωση κατά πόσον μια παρακολουθούμενη εφαρμογή είναι ενεργή και έχει επιτευχθεί το χρονικό όριο συνεδρίας.</li>
+      <li>Επαλήθευση εισαγωγών PIN έναντι του τοπικά αποθηκευμένου κρυπτογραφικού hash.</li>
+      <li>Δημιουργία συνοπτικών αναφορών ιστορικού συνεδριών για ανασκόπηση από τον γονέα εντός της εφαρμογής.</li>
+      <li>Ανίχνευση και αντιμετώπιση απόπειρων χειραγώγησης ρολογιού με διασταύρωση ώρας συσκευής και NTP.</li>
+      <li>Αποστολή ανώνυμων διαγνωστικών δεδομένων σφαλμάτων στο Firebase Crashlytics για βελτίωση της σταθερότητας της εφαρμογής. Κανένα προσωπικό δεδομένο ή περιεχόμενο χρήσης δεν περιλαμβάνεται σε αναφορές σφαλμάτων.</li>
+    </ul>
+  </div>
+
+  <div class="section" id="el-5">
+    <div class="section-header"><div class="section-num">5</div><h2>Αποθήκευση &amp; Ασφάλεια</h2></div>
+    <p>Το FocusGate εφαρμόζει πολλαπλά επίπεδα προστασίας σε όλα τα τοπικά αποθηκευμένα δεδομένα:</p>
+    <ul>
+      <li><strong>Ασφάλεια PIN:</strong> Το PIN γονέα δεν αποθηκεύεται ποτέ σε μορφή απλού κειμένου. Κατακερματίζεται με Argon2id (παραγωγή κλειδιού με υψηλό κόστος μνήμης, 64 MB) με μοναδικό τυχαίο αλάτι ανά συσκευή. Πρόκειται για τον ίδιο αλγόριθμο που χρησιμοποιούν διαχειριστές κωδικών πρόσβασης κρίσιμης ασφάλειας.</li>
+      <li><strong>Κρυπτογραφημένη αποθήκευση:</strong> Όλες οι προτιμήσεις αποθηκεύονται με Android EncryptedSharedPreferences με κρυπτογράφηση AES-256-GCM υποστηριζόμενη από το Android Keystore.</li>
+      <li><strong>Χωρίς συγχρονισμό cloud:</strong> Το FocusGate δεν συγχρονίζει δεδομένα χρηστών σε υπηρεσίες cloud.</li>
+      <li><strong>Αντίγραφα ασφαλείας απενεργοποιημένα:</strong> Η αυτόματη δημιουργία αντιγράφων ασφαλείας Android είναι ρητά απενεργοποιημένη (<code>allowBackup="false"</code>), αποτρέποντας την αποθήκευση δεδομένων διαμόρφωσης σε αντίγραφα ασφαλείας Google Drive.</li>
+      <li><strong>Αποσαφήνιση κώδικα:</strong> Οι εκδόσεις παραγωγής υποβάλλονται σε επεξεργασία με πλήρη αποσαφήνιση R8, καθιστώντας την ανάστροφη μηχανική της λογικής ασφαλείας ουσιαστικά αδύνατη.</li>
+    </ul>
+  </div>
+
+  <div class="section" id="el-6">
+    <div class="section-header"><div class="section-num">6</div><h2>Κοινοποίηση δεδομένων</h2></div>
+    <div class="highlight-box">
+      <strong>Δεν πωλούμε, δεν εκμισθώνουμε και δεν κοινοποιούμε προσωπικά δεδομένα σε κανένα τρίτο μέρος.</strong>
+    </div>
+    <p>Η μόνη υπηρεσία τρίτου που ενσωματώνεται στο FocusGate είναι το <strong>Firebase Crashlytics</strong> (Google LLC), το οποίο λαμβάνει ανώνυμες, μη προσωπικές αναφορές διαγνωστικής σφαλμάτων όταν η εφαρμογή αντιμετωπίζει απροσδόκητο σφάλμα. Αυτές οι αναφορές περιέχουν τεχνικές πληροφορίες σχετικά με την κατάσταση της συσκευής κατά τη στιγμή του σφάλματος (έκδοση λειτουργικού, μοντέλο συσκευής, ίχνος στοίβας) χωρίς προσωπικά δεδομένα.</p>
+    <p>Το Firebase Crashlytics διέπεται από την Πολιτική Απορρήτου της Google: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></p>
+  </div>
+
+  <div class="section" id="el-7">
+    <div class="section-header"><div class="section-num">7</div><h2>Τα δικαιώματά σας</h2></div>
+    <p>Καθώς όλα τα δεδομένα αποθηκεύονται αποκλειστικά στη συσκευή σας, διατηρείτε πλήρη έλεγχο:</p>
+    <ul>
+      <li><strong>Πρόσβαση:</strong> Όλα τα δεδομένα διαμόρφωσης είναι προσβάσιμα μέσα από τις ρυθμίσεις της εφαρμογής.</li>
+      <li><strong>Διαγραφή:</strong> Η απεγκατάσταση του FocusGate διαγράφει μόνιμα όλα τα τοπικά αποθηκευμένα δεδομένα.</li>
+      <li><strong>Φορητότητα:</strong> Δεν τηρούνται δεδομένα εξωτερικά· δεν υπάρχει τίποτα να εξαχθεί από τα συστήματά μας.</li>
+      <li><strong>Διόρθωση:</strong> Οι ρυθμίσεις μπορούν να τροποποιηθούν ανά πάσα στιγμή μέσω της διεπαφής διαχειριστή της εφαρμογής.</li>
+    </ul>
+  </div>
+
+  <div class="section" id="el-8">
+    <div class="section-header"><div class="section-num">8</div><h2>Προστασία ανηλίκων</h2></div>
+    <p>Το FocusGate είναι εργαλείο σχεδιασμένο για χρήση <em>από γονείς</em> με σκοπό την εποπτεία της χρήσης συσκευής από παιδιά. Η εφαρμογή δεν συλλέγει εν γνώσει της προσωπικές πληροφορίες από παιδιά. Το εποπτευόμενο παιδί αλληλεπιδρά μόνο με την οθόνη αποκλεισμού· κανένα στοιχείο που εισάγεται ή παράγεται από το παιδί δεν μεταδίδεται, αποθηκεύεται με αναγνωρίσιμη μορφή ή κοινοποιείται σε οποιοδήποτε μέρος.</p>
+    <p>Η εφαρμογή συμμορφώνεται με τους ισχύοντες κανονισμούς για την προστασία απορρήτου ανηλίκων, συμπεριλαμβανομένου του GDPR (Γενικός Κανονισμός Προστασίας Δεδομένων).</p>
+  </div>
+
+  <div class="section" id="el-9">
+    <div class="section-header"><div class="section-num">9</div><h2>Αλλαγές στην Πολιτική</h2></div>
+    <p>Ενδέχεται να επικαιροποιήσουμε την παρούσα Πολιτική Απορρήτου προκειμένου να αντικατοπτρίζει αλλαγές στη λειτουργικότητα της εφαρμογής ή στην ισχύουσα νομοθεσία. Ουσιαστικές αλλαγές θα κοινοποιούνται μέσω ειδοποίησης εντός της εφαρμογής. Η ημερομηνία «Τελευταία ενημέρωση» στην κορυφή της σελίδας θα αντικατοπτρίζει πάντα την πιο πρόσφατη αναθεώρηση.</p>
+    <p>Η συνέχιση χρήσης του FocusGate μετά από ειδοποίηση για αλλαγές συνιστά αποδοχή της αναθεωρημένης πολιτικής.</p>
+  </div>
+
+  <div class="section" id="el-10">
+    <div class="section-header"><div class="section-num">10</div><h2>Επικοινωνία</h2></div>
+    <p>Για οποιεσδήποτε ερωτήσεις, ανησυχίες ή αιτήματα σχετικά με την παρούσα Πολιτική Απορρήτου ή τις πρακτικές δεδομένων του FocusGate, επικοινωνήστε:</p>
+    <div class="contact-box">
+      <div class="contact-icon">✉️</div>
+      <div>
+        <div>FocusGate — Υποστήριξη Προγραμματιστή</div>
+        <a class="contact-email" href="mailto:george.ntounas.new@gmail.com">george.ntounas.new@gmail.com</a>
+      </div>
+    </div>
+    <p style="margin-top:14px;">Θα απαντάμε σε όλα τα αιτήματα εντός 30 ημερών.</p>
+  </div>
+
+</div><!-- /lang-el -->
+
+</main>
+
+<footer>
+  <p>© 2026 FocusGate. All rights reserved. &nbsp;·&nbsp; <a href="mailto:george.ntounas.new@gmail.com" style="color:var(--accent);">george.ntounas.new@gmail.com</a></p>
+</footer>
+
+<script>
+function setLang(lang) {
+  document.getElementById('lang-en').classList.toggle('visible', lang === 'en');
+  document.getElementById('lang-el').classList.toggle('visible', lang === 'el');
+  document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+  document.getElementById('btn-el').classList.toggle('active', lang === 'el');
+  if (lang === 'el') {
+    document.getElementById('page-title').textContent = 'Πολιτική Απορρήτου';
+    document.getElementById('page-meta').textContent = 'Τελευταία ενημέρωση: Δεκέμβριος 2026 · Έκδοση 1.0';
+  } else {
+    document.getElementById('page-title').textContent = 'Privacy Policy';
+    document.getElementById('page-meta').textContent = 'Last updated: December 2026 · Version 1.0';
+  }
+}
+</script>
+</body>
+</html>
